@@ -1,0 +1,48 @@
+{
+  "trained_at": "2026-08-31T12:38:18",
+  "model": "Ridge regression (one-hot state & purpose, scaled numerics)",
+  "target": "tourism_revenue_inr_crore",
+  "features": [
+    "state",
+    "purpose_of_visit",
+    "domestic_tourists",
+    "foreign_tourists",
+    "total_tourists",
+    "foreign_share",
+    "month_num"
+  ],
+  "rows": {
+    "total": 432,
+    "train": 360,
+    "holdout": 72
+  },
+  "metrics": {
+    "holdout": {
+      "mae": 11.338,
+      "rmse": 15.625,
+      "mape_pct": 43.74,
+      "r2": 0.674
+    },
+    "baseline_state_average": {
+      "mae": 24.079,
+      "rmse": 29.267,
+      "mape_pct": 143.23,
+      "r2": -0.145
+    },
+    "cv_r2_mean": 0.519,
+    "cv_r2_std": 0.064
+  },
+  "excluded_as_leakage": [
+    "revenue_per_tourist",
+    "revenue_per_tourist_inr",
+    "annual_avg_revenue",
+    "seasonality_index",
+    "seasonality_ratio",
+    "est_domestic_revenue_crore",
+    "est_foreign_revenue_crore",
+    "domestic_revenue_percent",
+    "foreign_revenue_percent",
+    "domestic_spend_per_person_crore",
+    "foreign_spend_per_person_crore"
+  ]
+}
