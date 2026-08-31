@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+.venv/
+venv/
+env/
+
+.streamlit/secrets.toml
+kaggle.json
+.kaggle/
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# the raw CSV, the processed CSV and the pickled model are committed on
+# purpose - it means a fresh clone can run the dashboard straight away.
+# anything else the pipeline drops in data/raw is not:
+data/raw/*.zip

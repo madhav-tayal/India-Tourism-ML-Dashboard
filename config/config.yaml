@@ -1,0 +1,40 @@
+# All the knobs for the pipeline live here so I don't have to grep for
+# hard-coded paths every time something moves.
+
+data:
+  kaggle_dataset: aishwaryapatidar/india-tourism-dataset-2025
+  raw_dir: data/raw
+  # what we expect inside the kaggle zip - also the offline copy that ships
+  # with the repo so the pipeline runs without kaggle credentials
+  source_file: India_Tourism_2025_Processed.csv
+  processed_file: data/processed/cleaned_tourism.csv
+
+model:
+  path: models/tourism_model.pkl
+  metrics_path: models/metrics.json
+  # monthly tourism revenue in INR crore
+  target: tourism_revenue_inr_crore
+  numeric_features:
+    - domestic_tourists
+    - foreign_tourists
+    - total_tourists
+    - foreign_share
+    - month_num
+  categorical_features:
+    - state
+    - purpose_of_visit
+  # ridge, because with 432 rows anything fancier just memorises the states
+  alpha: 1.0
+  # last N months of the year are held out for evaluation
+  holdout_months: 2
+  random_state: 42
+
+dashboard:
+  title: India Tourism Analytics
+  default_states:
+    - Goa
+    - Kerala
+    - Rajasthan
+    - Himachal Pradesh
+    - Uttarakhand
+  forecast_horizon: 12
